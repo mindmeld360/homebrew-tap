@@ -7,6 +7,8 @@ cask "rexide" do
   desc "AI coding terminal for running Claude Code, Codex, OpenCode, and Antigravity side by side"
   homepage "https://rex.mindmeld360.com"
 
+  auto_updates true
+
   depends_on arch: :arm64
 
   installer script: {
