@@ -23,6 +23,13 @@ cask "rexide" do
         fi
         "$launcher" --jdeploy:update || true
         "$launcher" --jdeploy:command=install
+        app_path="$HOME/Applications/RexIDE.app"
+        if [[ -d "$app_path" ]]; then
+          /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$app_path" >/dev/null 2>&1 || true
+          if [[ -z "${CI:-}" && -z "${SSH_CONNECTION:-}" ]]; then
+            open "$app_path" || true
+          fi
+        fi
       EOS
     ],
     sudo:       false,
@@ -40,8 +47,8 @@ cask "rexide" do
   ]
 
   caveats <<~EOS
-    RexIDE installs into ~/Applications/RexIDE.app and updates automatically on launch.
-    Launch it from Spotlight or run:
+    RexIDE installs into ~/Applications/RexIDE.app, launches automatically on desktop installs, and updates automatically on launch.
+    You can also launch it anytime from Spotlight or:
       open -a RexIDE
   EOS
 end
