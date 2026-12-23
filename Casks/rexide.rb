@@ -17,18 +17,18 @@ cask "rexide" do
       "-c",
       <<~EOS,
         set -euo pipefail
-        export JDEPLOY_HEADLESS=1
         launcher="$(find "#{staged_path}" -maxdepth 4 -path "*.app/Contents/MacOS/Client4JLauncher" | head -n 1)"
         if [[ -z "$launcher" ]]; then
           echo "Error: RexIDE installer launcher not found in #{staged_path}" >&2
           exit 1
         fi
-        "$launcher" --jdeploy:update || true
-        "$launcher" --jdeploy:command=install
+        JDEPLOY_HEADLESS=1 "$launcher" --jdeploy:update || true
+        JDEPLOY_HEADLESS=1 "$launcher" --jdeploy:command=install
         app_path="$HOME/Applications/RexIDE.app"
         if [[ -d "$app_path" ]]; then
           /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$app_path" >/dev/null 2>&1 || true
           if [[ -z "${CI:-}" && -z "${SSH_CONNECTION:-}" ]]; then
+            unset JDEPLOY_HEADLESS
             open "$app_path" || true
           fi
         fi
