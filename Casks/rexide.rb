@@ -4,10 +4,8 @@ cask "rexide" do
 
   url "https://github.com/mindmeld360/rex-releases/releases/download/latest/RexIDE-macOS.tgz"
   name "RexIDE"
-  desc "AI coding terminal for running Claude Code, Codex, OpenCode, and Antigravity side by side"
+  desc "AI coding terminal for Claude Code, Codex, OpenCode, Antigravity, and Pi"
   homepage "https://rex.mindmeld360.com"
-
-  auto_updates true
 
   depends_on arch: :arm64
 
@@ -50,6 +48,7 @@ cask "rexide" do
 
   caveats <<~EOS
     RexIDE installs into ~/Applications/RexIDE.app, launches automatically on desktop installs, and updates automatically on launch.
+    Press F1 or Cmd+/ to see shortcuts, slash commands, and skills for your workspace.
     You can also launch it anytime from Spotlight or:
       open -a RexIDE
   EOS
