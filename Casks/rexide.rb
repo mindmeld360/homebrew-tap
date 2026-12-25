@@ -48,7 +48,7 @@ cask "rexide" do
 
   caveats <<~EOS
     RexIDE installs into ~/Applications/RexIDE.app, launches automatically on desktop installs, and updates automatically on launch.
-    Press F1 or Cmd+/ to see shortcuts, slash commands, and skills for your workspace.
+    Press Cmd+/ or click the keyboard icon in the status bar to see shortcuts, slash commands, and skills.
     You can also launch it anytime from Spotlight or:
       open -a RexIDE
   EOS
